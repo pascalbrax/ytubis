@@ -53,11 +53,11 @@ Write-Host "Running PyInstaller..."
     --noconfirm `
     --onefile `
     --windowed `
-    --name "YT2MP3" `
+    --name "yTubis" `
     --icon "$iconPath" `
     --add-binary "$ffmpegExe;ffmpeg" `
     --add-data "$iconPath;assets" `
     (Join-Path $root "app\main.py")
 
 Write-Host ""
-Write-Host "Build complete: $root\dist\YT2MP3.exe"
+Write-Host "Build complete: $root\dist\yTubis.exe"

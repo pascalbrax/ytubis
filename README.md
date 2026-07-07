@@ -1,4 +1,4 @@
-# YouTube to MP3/MP4
+# yTubis
 
 Small Windows desktop app (Tkinter GUI) that wraps the [yt-dlp](https://github.com/yt-dlp/yt-dlp)
 library to download a single YouTube video and save it as MP3 (audio) or MP4 (video).
@@ -9,7 +9,7 @@ Only `youtube.com` / `youtu.be` links are accepted.
 ```
 yt2mp3-gui/
   app/main.py        GUI + download logic
-  build/build.ps1     One-shot script: venv, deps, ffmpeg, PyInstaller -> dist\YT2MP3.exe
+  build/build.ps1     One-shot script: venv, deps, ffmpeg, PyInstaller -> dist\yTubis.exe
   requirements.txt
 ```
 
@@ -37,10 +37,24 @@ This script:
    widely-used static build source referenced by ffmpeg.org) if
    `ffmpeg\ffmpeg.exe` isn't already present, and copies `ffmpeg.exe` locally.
 3. Runs PyInstaller in `--onefile --windowed` mode, embedding `ffmpeg.exe`
-   inside the executable.
+   and the app icon inside the executable.
 
-Result: `dist\YT2MP3.exe` — a single file, no installation required. Expect
+Result: `dist\yTubis.exe` — a single file, no installation required. Expect
 ~100-150 MB due to the bundled ffmpeg binary.
+
+## Features
+
+- English / Italian UI, switchable at runtime.
+- Thumbnail preview: pasting a valid YouTube link fetches and shows the
+  video's thumbnail.
+- MP3 mode shows the video duration and lets you optionally trim to a
+  start/end time range before extraction (uses yt-dlp's `download_ranges`
+  with keyframe-accurate cuts, so only the selected section is downloaded).
+- Optional "show completion dialog" toggle — disable it to skip the
+  open-folder prompt after each download.
+- Progress bar covers both the download and the conversion/merge phase.
+- Settings (language, output folder, format, quality, checkboxes) persist
+  across runs in `%APPDATA%\yTubis\settings.json`.
 
 ## Notes
 
