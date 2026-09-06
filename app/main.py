@@ -4,6 +4,7 @@ import os
 import sys
 import queue
 import shutil
+import subprocess
 import threading
 import urllib.request
 import tkinter as tk
@@ -166,6 +167,15 @@ def find_icon_path():
     return path if os.path.isfile(path) else None
 
 
+def open_folder(path: str):
+    if sys.platform == "win32":
+        os.startfile(path)
+    elif sys.platform == "darwin":
+        subprocess.Popen(["open", path])
+    else:
+        subprocess.Popen(["xdg-open", path])
+
+
 def default_output_dir() -> str:
     downloads = os.path.join(os.path.expanduser("~"), "Downloads")
     return downloads if os.path.isdir(downloads) else os.path.expanduser("~")
@@ -240,7 +250,11 @@ class DownloaderApp:
         self.lang = self.settings.get("lang") if self.settings.get("lang") in STRINGS else "en"
 
         self.root.geometry("620x860")
-        self.root.resizable(False, False)
+        if sys.platform == "win32":
+            self.root.resizable(False, False)
+        else:
+            self.root.minsize(620, 860)
+            self.root.resizable(True, True)
 
         self.msg_queue = queue.Queue()
         self.worker_thread = None
@@ -723,7 +737,7 @@ class DownloaderApp:
                     self.download_btn.configure(state="normal")
                     if self.show_dialog_var.get():
                         if messagebox.askyesno(self.T("app_title"), self.T("ask_open_folder")):
-                            os.startfile(self.output_var.get())
+                            open_folder(self.output_var.get())
                 elif kind == "error":
                     self._finish_progress(reset=True)
                     self.status_var.set(self.T("status_error"))
@@ -826,8 +840,11 @@ def main():
     apply_base_fonts(root, size=11)
     try:
         style = ttk.Style()
-        if "vista" in style.theme_names():
-            style.theme_use("vista")
+        if sys.platform == "win32":
+            if "vista" in style.theme_names():
+                style.theme_use("vista")
+        elif "clam" in style.theme_names():
+            style.theme_use("clam")
     except tk.TclError:
         pass
 
