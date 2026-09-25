@@ -22,6 +22,9 @@ YOUTUBE_HOSTS = {
     "music.youtube.com", "youtu.be", "www.youtu.be",
 }
 
+# iOS/Android clients bypass YouTube's bot-detection that now gates the web client
+YT_EXTRACTOR_ARGS = {"youtube": {"player_client": ["ios", "android", "web"]}}
+
 MP4_QUALITY_KEYS = ["best", "1080p", "720p", "480p"]
 
 SETTINGS_DIR = os.path.join(os.getenv("APPDATA") or os.path.expanduser("~"), "yTubis")
@@ -584,6 +587,7 @@ class DownloaderApp:
             opts = {
                 "quiet": True, "no_warnings": True,
                 "skip_download": True, "noplaylist": True,
+                "extractor_args": YT_EXTRACTOR_ARGS,
             }
             with yt_dlp.YoutubeDL(opts) as ydl:
                 info = ydl.extract_info(url, download=False)
@@ -679,6 +683,7 @@ class DownloaderApp:
             "postprocessor_hooks": [pp_hook],
             "quiet": True,
             "no_warnings": True,
+            "extractor_args": YT_EXTRACTOR_ARGS,
         }
 
         if fmt == "mp3":
